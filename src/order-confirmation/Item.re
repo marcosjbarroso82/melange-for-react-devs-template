@@ -1,17 +1,35 @@
 [@mel.module "./order-item.module.css"] external css: Js.t({..}) = "default";
+
+type sandwich =
+  | Portabello
+  | Ham
+  | Unicorn;
+
 type t =
-  | Sandwich
-  | Burger;
+  | Sandwich(sandwich)
+  | Burger
+  | Hotdog;
 
 let toPrice =
   fun
-  | Sandwich => 10.
-  | Burger => 15.;
+  | Sandwich(Portabello | Ham) => 10.
+  | Sandwich(Unicorn) => 80.
+  | Burger => 15.
+  | Hotdog => 5.;
 
 let toEmoji =
   fun
-  | Sandwich => {js|🥪|js}
-  | Burger => {js|🍔|js};
+  | Burger => {js|🍔|js}
+  | Hotdog => {js|🌭|js}
+  | Sandwich(sandwich) =>
+    Printf.sprintf(
+      {js|🥪(%s)|js},
+      switch (sandwich) {
+      | Portabello => {js|🍄|js}
+      | Ham => {js|🐷|js}
+      | Unicorn => {js|🦄|js}
+      },
+    );
 
 [@react.component]
 let make = (~item: t) =>

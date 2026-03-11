@@ -1,5 +1,5 @@
 module App = {
-  let items: Order.t = [|Sandwich, Burger, Sandwich|];
+  let items: Order.t = [|Sandwich(Ham), Burger, Sandwich(Unicorn)|];
   [@react.component]
   let make = () =>
     <div>
