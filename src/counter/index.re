@@ -1,6 +1,7 @@
 module App = {
   [@react.component]
-  let make = () => <CelsiusConverter />;
+  let make = () =>
+    <div> <h1> {React.string("Counter")} </h1> <Counter /> </div>;
 };
 
 let node = ReactDOM.querySelector("#root");
