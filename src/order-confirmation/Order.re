@@ -1,3 +1,5 @@
+[@mel.module "./order.module.css"] external css: Js.t({..}) = "default";
+
 type t = array(Item.t);
 [@react.component]
 let make = (~items: t) => {
@@ -13,10 +15,10 @@ let make = (~items: t) => {
          <Item key={"item-" ++ string_of_int(index)} item />
        );
 
-  <table>
+  <table className=css##order>
     <tbody>
       {itemRows |> React.array}
-      <tr>
+      <tr className=css##total>
         <td> {React.string("Total")} </td>
         <td> {total |> Js.Float.toFixed(~digits=2) |> React.string} </td>
       </tr>
