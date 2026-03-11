@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { nodeResolve } from '@rollup/plugin-node-resolve'
+import { resolve } from 'node:path';
 
 export default defineConfig({
   plugins: [nodeResolve()],
