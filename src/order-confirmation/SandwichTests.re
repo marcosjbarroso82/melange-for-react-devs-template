@@ -1,7 +1,14 @@
 open Fest;
 
+[@mel.module "node:assert/strict"]
+external notStrictEqual: ('a, 'a) => unit = "notStrictEqual";
+
 test("Item.Sandwich.toEmoji", () =>
   expect |> equal(Item.Sandwich.toEmoji(Portabello), {js|🥪(🍄)|js})
+);
+
+test("Item.Sandwich.toEmoji Turducken is not unicorn", () =>
+  notStrictEqual(Item.Sandwich.toEmoji(Turducken), {js|🥪(🦄)|js})
 );
 
 test("Item.Sandwich.toPrice", () => {
