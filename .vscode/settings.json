@@ -1,0 +1,6 @@
+{
+    "ocaml.sandbox": {
+      "kind": "opam",
+      "switch": "/home/m/projects/melange-for-react-devs-template/_opam"
+    }
+  }

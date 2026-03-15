@@ -12,8 +12,8 @@ module Burger = {
       Printf.sprintf({js|%s×%d|js}, emoji, count);
 
     switch (t) {
-    | { lettuce: false, onions: 0, cheese: 0 } => {js|🍔|js}
-    | { lettuce, onions, cheese } =>
+    | {lettuce: false, onions: 0, cheese: 0} => {js|🍔|js}
+    | {lettuce, onions, cheese} =>
       Printf.sprintf(
         {js|🍔{%s}|js},
         [|
@@ -27,7 +27,7 @@ module Burger = {
     };
   };
 
-  let toPrice = ({ onions, cheese, lettuce: _ }) =>
+  let toPrice = ({onions, cheese, lettuce: _}) =>
     15. +. float_of_int(onions) *. 0.2 +. float_of_int(cheese) *. 0.1;
 };
 
@@ -50,12 +50,17 @@ module Sandwich = {
     );
   };
 
-  let toPrice =
-    fun
+  let toPrice = (~date: Js.Date.t, t) => {
+    let day = date |> Js.Date.getDay |> int_of_float;
+
+    switch (t) {
     | Portabello
-    | Ham
-    | Turducken => 10.
-    | Unicorn => 80.;
+    | Ham => 10.
+    | Unicorn => 80.
+    | Turducken when day == 2 => 10.
+    | Turducken => 20.
+    };
+  };
 };
 
 type t =
@@ -65,7 +70,7 @@ type t =
 
 let toPrice =
   fun
-  | Sandwich(sandwich) => Sandwich.toPrice(sandwich)
+  | Sandwich(sandwich) => Sandwich.toPrice(sandwich, ~date=Js.Date.make())
   | Burger(burger) => Burger.toPrice(burger)
   | Hotdog => 5.;
 
