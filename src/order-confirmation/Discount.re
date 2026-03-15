@@ -1,19 +1,41 @@
-let getFreeBurger = (items: array(Item.t)) => {
-  let burgers =
+/** Buy 2 burgers, get 1 free */
+let getFreeBurger = (items: list(Item.t)) => {
+  items
+  |> List.filter(item =>
+       switch (item) {
+       | Item.Burger(_) => true
+       | Sandwich(_)
+       | Hotdog => false
+       }
+     )
+  |> List.map(Item.toPrice)
+  |> List.sort((x, y) => - compare(x, y))
+  |> List.nth_opt(_, 1);
+};
+
+/** Buy 1+ burger with 1+ of every topping, get half off */
+let getHalfOff = (items: list(Item.t)) => {
+  let meetsCondition =
     items
-    |> Js.Array.filter(
-         ~f=
-           fun
-           | Item.Burger(_) => true
-           | Sandwich(_)
-           | Hotdog => false,
-       )
-    |> Js.Array.sortInPlaceWith(~f=(item1, item2) =>
-         - compare(Item.toPrice(item1), Item.toPrice(item2))
+    |> List.exists(
+         fun
+         | Item.Burger({lettuce: true, onions, cheese})
+             when onions > 0 && cheese > 0 =>
+           true
+         | Burger(_)
+         | Sandwich(_)
+         | Hotdog => false,
        );
-  switch (burgers) {
-  | [|Burger(_), Burger(cheaperBurger)|] =>
-    Some(Item.Burger.toPrice(cheaperBurger))
-  | _ => None
+
+  switch (meetsCondition) {
+  | false => None
+  | true =>
+    let total =
+      items
+      // |> List.fold_left((total, item) => total +. Item.toPrice(item), 0.0);
+      |> ListLabels.fold_left(~init=0.0, ~f=(total, item) =>
+           total +. Item.toPrice(item)
+         );
+    Some(total /. 2.0);
   };
 };

@@ -1,5 +1,5 @@
 module App = {
-  let items: Order.t = [|
+  let items: Order.t = [
     Sandwich(Ham),
     Burger({
       lettuce: true,
@@ -7,7 +7,7 @@ module App = {
       cheese: 0,
     }),
     Sandwich(Unicorn),
-  |];
+  ];
   [@react.component]
   let make = () =>
     <div>
